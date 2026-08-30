@@ -1,5 +1,22 @@
 .Rproj.user
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
-.get_past_seasons.R
+
+# Generated pipeline artifacts (legacy scripts in data-raw/)
+*.html
+*rtableSnapshot.png
+icons.csv
+ranking_dataset.csv
+current_table.csv
+base_data.csv
+base_data_shots.csv
+currentseasonsummaries.csv
+results.csv
+
+# Refresh timestamp sidecar (the cache CSV itself is committed)
+/data/current_season_cache.updated
+
+# Local tooling (machine-specific paths)
+/.claude/launch.json

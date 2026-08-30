@@ -45,5 +45,12 @@ summary(weighted_model)
 #create residual vs. fitted plot
 plot(fitted(xposition.lm), resid(xposition.lm), xlab='Fitted Values', ylab='Residuals')
 
+# xposition.lm      -> RELPOS_FORM_COEF   (the app now refits this from the CSV below)
+# xposition.lm.x    -> RELPOS_SEASON_COEF (frozen in R/transform.R; xG cols aren't
+#                      saved to the CSV, so the app can't refit it)
+cat("form  (Rk ~ GF + GA + WP):\n");   print(round(coef(xposition.lm), 3))
+cat("season(Rk ~ xG + xGA + WP):\n");  print(round(coef(xposition.lm.x), 3))
 
-write.csv(all_tables,'epl_past_seasons.csv')
+# Run from the repo root. The app reads data/epl_past_seasons.csv.
+dir.create("data", showWarnings = FALSE)
+write.csv(all_tables, "data/epl_past_seasons.csv", row.names = FALSE)
